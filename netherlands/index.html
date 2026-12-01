@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suhas Venkat — Data Engineer · Berlin</title>
+<meta name="description" content="Suhas Venkat — Data Engineer, Data Analyst & Analytics Engineer based in Berlin. 3+ years at TCS, MSc Data Science 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   DESIGN SYSTEM — Bloomberg Terminal × Modern SaaS
+   ========================================================= */
+:root {
+  --bg:        #080b0f;
+  --bg1:       #0d1117;
+  --bg2:       #13191f;
+  --bg3:       #1a2128;
+  --bg4:       #202830;
+  --border:    rgba(255,255,255,0.055);
+  --border2:   rgba(255,255,255,0.11);
+  --border3:   rgba(255,255,255,0.18);
+  --text:      #dce3ea;
+  --text2:     #8892a0;
+  --text3:     #4a5568;
+  --text4:     #2d3748;
+  --green:     #00d97e;
+  --green-dim: rgba(0,217,126,0.08);
+  --green-mid: rgba(0,217,126,0.15);
+  --amber:     #f5a623;
+  --blue:      #3d8ef0;
+  --red:       #f56565;
+  --mono:      'IBM Plex Mono', monospace;
+  --sans:      'IBM Plex Sans', sans-serif;
+  --ease:      cubic-bezier(0.4,0,0.2,1);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; font-size:16px; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Grid overlay */
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+  background-size:48px 48px;
+  pointer-events:none;
+  z-index:0;
+}
+
+/* Subtle vignette */
+body::after {
+  content:'';
+  position:fixed; inset:0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(0,217,126,0.035) 0%, transparent 60%);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+::-webkit-scrollbar { width:4px; }
+::-webkit-scrollbar-track { background:var(--bg1); }
+::-webkit-scrollbar-thumb { background:var(--bg4); border-radius:2px; }
+
+/* =========================================================
+   NAV
+   ========================================================= */
+#nav {
+  position:fixed; top:0; left:0; right:0; z-index:900;
+  background:rgba(8,11,15,0.88);
+  backdrop-filter:blur(16px) saturate(1.4);
+  border-bottom:1px solid var(--border);
+  height:50px;
+  display:flex; align-items:center;
+}
+
+.nav-inner {
+  max-width:1140px; margin:0 auto; padding:0 2rem;
+  width:100%; display:flex; align-items:center; justify-content:space-between; gap:2rem;
+}
+
+.nav-brand {
+  font-family:var(--mono); font-size:12px; font-weight:500;
+  color:var(--green); text-decoration:none; letter-spacing:0.04em;
+  white-space:nowrap;
+}
+.nav-brand em { color:var(--text3); font-style:normal; }
+
+.nav-links {
+  display:flex; gap:1.75rem; list-style:none;
+}
+.nav-links a {
+  font-family:var(--mono); font-size:10.5px; color:var(--text3);
+  text-decoration:none; letter-spacing:0.1em; text-transform:uppercase;
+  transition:color .2s var(--ease);
+}
+.nav-links a:hover { color:var(--green); }
+
+.nav-right { display:flex; align-items:center; gap:1rem; }
+
+.lang-switch {
+  display:flex; gap:2px; background:var(--bg2);
+  border:1px solid var(--border2); border-radius:3px; padding:3px;
+}
+.lang-btn {
+  font-family:var(--mono); font-size:10px; letter-spacing:0.08em;
+  padding:3px 9px; background:transparent; color:var(--text3);
+  border:none; cursor:pointer; border-radius:2px;
+  transition:all .2s var(--ease);
+}
+.lang-btn.active { background:var(--green); color:#000; font-weight:500; }
+
+.hamburger {
+  display:none; flex-direction:column; gap:4px; cursor:pointer;
+  background:none; border:none; padding:4px;
+}
+.hamburger span {
+  display:block; width:20px; height:1.5px;
+  background:var(--text2); border-radius:1px;
+  transition:all .25s var(--ease);
+}
+
+/* =========================================================
+   MOBILE NAV DRAWER
+   ========================================================= */
+#mobile-drawer {
+  display:none; position:fixed; inset:50px 0 0 0;
+  background:rgba(8,11,15,0.97); z-index:800;
+  padding:2rem; flex-direction:column; gap:1rem;
+  border-top:1px solid var(--border);
+}
+#mobile-drawer.open { display:flex; }
+#mobile-drawer a {
+  font-family:var(--mono); font-size:14px; color:var(--text2);
+  text-decoration:none; padding:0.6rem 0; border-bottom:1px solid var(--border);
+  letter-spacing:0.08em; text-transform:uppercase;
+  transition:color .2s;
+}
+#mobile-drawer a:hover { color:var(--green); }
+
+/* =========================================================
+   LAYOUT
+   ========================================================= */
+.wrap { max-width:1140px; margin:0 auto; padding:0 2rem; position:relative; z-index:1; }
+section { padding:90px 0; }
+section:first-of-type { padding-top:130px; }
+
+/* =========================================================
+   SECTION LABEL
+   ========================================================= */
+.sec-label {
+  display:inline-flex; align-items:center; gap:0.6rem;
+  font-family:var(--mono); font-size:10px; letter-spacing:0.18em;
+  text-transform:uppercase; color:var(--green);
+  margin-bottom:1rem;
+}
+.sec-label::before {
+  content:''; display:block; width:24px; height:1px;
+  background:var(--green); opacity:0.6;
+}
+
+.sec-title {
+  font-family:var(--mono); font-size:clamp(1.3rem,2.5vw,1.7rem);
+  font-weight:500; color:var(--text); letter-spacing:-0.01em;
+  margin-bottom:0.4rem;
+}
+
+.sec-rule {
+  width:100%; height:1px; background:var(--border);
+  margin:2rem 0 3rem;
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+#hero { padding:120px 0 90px; min-height:100vh; display:flex; align-items:center; }
+#hero .wrap { width:100%; }
+
+.hero-status {
+  font-family:var(--mono); font-size:11px; color:var(--text3);
+  letter-spacing:0.12em; text-transform:uppercase;
+  display:flex; align-items:center; gap:0.75rem;
+  margin-bottom:2rem;
+}
+.status-dot {
+  width:7px; height:7px; border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 8px var(--green);
+  animation:blink 2.4s ease infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.25} }
+
+.hero-name {
+  font-family:var(--mono); font-weight:600;
+  font-size:clamp(2.4rem,6vw,5.2rem);
+  line-height:1; letter-spacing:-0.025em;
+  color:var(--text); margin-bottom:0.5rem;
+}
+.hero-name .hl { color:var(--green); }
+
+.hero-role {
+  font-family:var(--mono); font-size:clamp(0.85rem,1.4vw,1.05rem);
+  color:var(--text2); letter-spacing:0.14em; text-transform:uppercase;
+  margin-bottom:2rem;
+}
+
+.hero-desc {
+  max-width:560px; color:var(--text2); font-size:15px; line-height:1.85;
+  margin-bottom:3rem;
+}
+
+/* Metrics bar */
+.metrics-bar {
+  display:grid; grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--border2); max-width:640px;
+  margin-bottom:2.5rem;
+}
+.metric {
+  padding:1.25rem 1.5rem;
+  border-right:1px solid var(--border);
+  background:var(--bg1);
+  transition:background .2s;
+}
+.metric:last-child { border-right:none; }
+.metric:hover { background:var(--bg2); }
+
+.metric-val {
+  font-family:var(--mono); font-size:1.7rem; font-weight:600;
+  color:var(--green); line-height:1; margin-bottom:0.3rem;
+}
+.metric-key {
+  font-family:var(--mono); font-size:9px; color:var(--text3);
+  letter-spacing:0.14em; text-transform:uppercase;
+}
+
+/* CTA row */
+.hero-ctas { display:flex; gap:1rem; flex-wrap:wrap; }
+
+.btn {
+  font-family:var(--mono); font-size:11px; letter-spacing:0.1em;
+  text-transform:uppercase; padding:11px 22px;
+  border:1px solid; text-decoration:none; display:inline-flex;
+  align-items:center; gap:0.5rem; cursor:pointer;
+  transition:all .2s var(--ease);
+}
+.btn-primary { background:var(--green); color:#000; border-color:var(--green); }
+.btn-primary:hover { background:#00f090; border-color:#00f090; }
+.btn-ghost { background:transparent; color:var(--text2); border-color:var(--border2); }
+.btn-ghost:hover { color:var(--green); border-color:var(--green); background:var(--green-dim); }
+
+/* Scrolling ticker */
+.ticker-wrap {
+  position:relative; overflow:hidden; margin-top:4rem;
+  border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+  padding:8px 0;
+}
+.ticker-wrap::before, .ticker-wrap::after {
+  content:''; position:absolute; top:0; bottom:0; width:60px; z-index:2;
+}
+.ticker-wrap::before { left:0; background:linear-gradient(90deg,var(--bg),transparent); }
+.ticker-wrap::after  { right:0; background:linear-gradient(-90deg,var(--bg),transparent); }
+
+.ticker-track {
+  display:flex; gap:0; white-space:nowrap;
+  animation:ticker 30s linear infinite;
+}
+@keyframes ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+.ticker-item {
+  font-family:var(--mono); font-size:11px; color:var(--text3);
+  letter-spacing:0.08em; padding:0 2rem;
+  display:flex; align-items:center; gap:0.5rem;
+}
+.ticker-item .ti-val { color:var(--green); }
+.ticker-item .sep { color:var(--text4); margin:0 0.25rem; }
+
+/* =========================================================
+   ABOUT
+   ========================================================= */
+#about .about-grid {
+  display:grid; grid-template-columns:220px 1fr 1fr; gap:3rem; align-items:start;
+}
+
+.profile-frame {
+  position:relative;
+}
+.profile-frame::before {
+  content:''; position:absolute;
+  top:-8px; left:-8px; right:8px; bottom:8px;
+  border:1px solid var(--border2);
+  pointer-events:none; z-index:0;
+}
+.profile-frame::after {
+  content:'SV'; position:absolute;
+  bottom:-14px; left:0; right:0; text-align:center;
+  font-family:var(--mono); font-size:9px; letter-spacing:0.2em;
+  color:var(--green); background:var(--bg); padding:4px 0;
+  z-index:1;
+}
+.profile-img {
+  width:100%; display:block;
+  filter:grayscale(20%) contrast(1.05);
+   object-fit: cover;
+object-position: center top;
+max-height: 280px;
+  position:relative; z-index:1;
+}
+.profile-tag {
+  font-family:var(--mono); font-size:9px; color:var(--text3);
+  letter-spacing:0.12em; text-transform:uppercase;
+  margin-top:1.5rem; text-align:center;
+  border-top:1px solid var(--border); padding-top:0.75rem;
+}
+
+.about-body p {
+  color:var(--text2); line-height:1.85; margin-bottom:1rem; font-size:15px;
+}
+
+.meta-table { width:100%; border-collapse:collapse; }
+.meta-table tr { border-bottom:1px solid var(--border); }
+.meta-table tr:last-child { border-bottom:none; }
+.meta-table td { padding:10px 0; vertical-align:middle; }
+.meta-table td:first-child {
+  font-family:var(--mono); font-size:10px; color:var(--text3);
+  letter-spacing:0.1em; text-transform:uppercase; width:130px;
+}
+.meta-table td:last-child { font-size:14px; color:var(--text); }
+
+.status-badge {
+  display:inline-flex; align-items:center; gap:6px;
+  font-family:var(--mono); font-size:10px; letter-spacing:0.1em;
+  color:var(--green); background:var(--green-dim);
+  border:1px solid rgba(0,217,126,0.25);
+  padding:3px 10px; text-transform:uppercase;
+}
+.status-badge::before {
+  content:''; width:5px; height:5px; border-radius:50%;
+  background:var(--green); display:block;
+}
+
+/* Skills grid */
+.skills-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; margin-top:2rem; }
+.skill-chip {
+  font-family:var(--mono); font-size:11px; color:var(--text2);
+  background:var(--bg2); border:1px solid var(--border);
+  padding:6px 12px; letter-spacing:0.04em;
+  transition:all .2s var(--ease);
+  display:flex; align-items:center; justify-content:space-between;
+}
+.skill-chip:hover { border-color:var(--border3); color:var(--text); background:var(--bg3); }
+.skill-chip .sk-level {
+  font-size:9px; color:var(--green); letter-spacing:0.08em; text-transform:uppercase;
+}
+
+/* =========================================================
+   WORK SAMPLES (Live Demos)
+   ========================================================= */
+.demos-grid {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+  border:1px solid var(--border);
+}
+
+.demo-card {
+  background:var(--bg1); padding:2rem 1.75rem;
+  border-right:1px solid var(--border);
+  text-decoration:none; display:block;
+  transition:background .2s var(--ease);
+  position:relative; overflow:hidden;
+}
+.demo-card:last-child { border-right:none; }
+.demo-card::before {
+  content:''; position:absolute; top:0; left:0; right:0;
+  height:2px; background:var(--green); transform:scaleX(0);
+  transform-origin:left; transition:transform .3s var(--ease);
+}
+.demo-card:hover { background:var(--bg2); }
+.demo-card:hover::before { transform:scaleX(1); }
+
+.demo-tag {
+  font-family:var(--mono); font-size:9px; letter-spacing:0.14em;
+  text-transform:uppercase; color:var(--green);
+  margin-bottom:0.75rem; display:block;
+}
+.demo-title {
+  font-family:var(--mono); font-size:15px; font-weight:500;
+  color:var(--text); margin-bottom:0.5rem; line-height:1.3;
+}
+.demo-desc { font-size:13px; color:var(--text2); line-height:1.7; margin-bottom:1rem; }
+.demo-tech {
+  font-family:var(--mono); font-size:10px; color:var(--text3); letter-spacing:0.04em;
+}
+.demo-arrow {
+  font-family:var(--mono); font-size:11px; color:var(--green);
+  margin-top:1rem; display:block; opacity:0;
+  transition:opacity .2s var(--ease);
+}
+.demo-card:hover .demo-arrow { opacity:1; }
+
+/* =========================================================
+   PROJECTS
+   ========================================================= */
+.projects-list { display:grid; gap:1px; border:1px solid var(--border); }
+.proj-row {
+  display:grid; grid-template-columns:240px 1fr 200px;
+  align-items:start; background:var(--bg1);
+  border-bottom:1px solid var(--border);
+  transition:background .2s var(--ease);
+}
+.proj-row:last-child { border-bottom:none; }
+.proj-row:hover { background:var(--bg2); }
+
+.proj-id {
+  padding:1.5rem;
+  border-right:1px solid var(--border);
+}
+.proj-num {
+  font-family:var(--mono); font-size:10px; color:var(--text4);
+  letter-spacing:0.12em; margin-bottom:0.5rem;
+}
+.proj-name {
+  font-family:var(--mono); font-size:14px; font-weight:500;
+  color:var(--text); line-height:1.4; margin-bottom:0.3rem;
+}
+.proj-category {
+  font-family:var(--mono); font-size:9px; color:var(--green);
+  letter-spacing:0.12em; text-transform:uppercase;
+}
+
+.proj-body { padding:1.5rem; }
+.proj-desc { font-size:13px; color:var(--text2); line-height:1.75; }
+
+.proj-meta {
+  padding:1.5rem; border-left:1px solid var(--border);
+  display:flex; flex-direction:column; gap:0.75rem;
+}
+.proj-stack {
+  font-family:var(--mono); font-size:10px; color:var(--text3);
+  letter-spacing:0.04em; line-height:1.8;
+}
+.proj-link {
+  font-family:var(--mono); font-size:10px; color:var(--green);
+  text-decoration:none; letter-spacing:0.06em; text-transform:uppercase;
+  display:flex; align-items:center; gap:0.3rem;
+  transition:color .2s;
+}
+.proj-link:hover { color:#00f090; }
+
+/* =========================================================
+   RESUME
+   ========================================================= */
+.resume-grid {
+  display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:start;
+}
+
+/* Download cards */
+.dl-grid {
+  display:grid; grid-template-columns:1fr 1fr; gap:1px;
+  border:1px solid var(--border); margin-bottom:3rem;
+}
+.dl-card {
+  background:var(--bg1); padding:1.5rem;
+  border-right:1px solid var(--border);
+  text-decoration:none; display:block;
+  transition:background .2s var(--ease); position:relative;
+}
+.dl-card:nth-child(2n) { border-right:none; }
+.dl-card:hover { background:var(--bg2); }
+.dl-label {
+  font-family:var(--mono); font-size:9px; color:var(--text3);
+  letter-spacing:0.14em; text-transform:uppercase; margin-bottom:0.4rem;
+}
+.dl-role {
+  font-family:var(--mono); font-size:13px; font-weight:500;
+  color:var(--text); margin-bottom:0.75rem; line-height:1.4;
+}
+.dl-btn {
+  font-family:var(--mono); font-size:10px; letter-spacing:0.1em;
+  text-transform:uppercase; color:var(--green);
+  display:flex; align-items:center; gap:0.4rem;
+}
+
+/* Timeline */
+.timeline { position:relative; }
+.timeline::before {
+  content:''; position:absolute; left:10px; top:6px; bottom:6px;
+  width:1px; background:var(--border2);
+}
+
+.tl-item { padding:0 0 2.5rem 2.5rem; position:relative; }
+.tl-item:last-child { padding-bottom:0; }
+.tl-item::before {
+  content:''; position:absolute; left:6px; top:6px;
+  width:9px; height:9px; border-radius:50%;
+  background:var(--bg); border:1px solid var(--border2);
+}
+.tl-item.active::before {
+  background:var(--green); border-color:var(--green);
+  box-shadow:0 0 8px rgba(0,217,126,0.4);
+}
+
+.tl-date {
+  font-family:var(--mono); font-size:10px; color:var(--text3);
+  letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.3rem;
+}
+.tl-role {
+  font-family:var(--mono); font-size:14px; font-weight:500;
+  color:var(--text); margin-bottom:0.1rem;
+}
+.tl-org {
+  font-family:var(--mono); font-size:11px; color:var(--text2);
+  margin-bottom:0.75rem; letter-spacing:0.04em;
+}
+.tl-bullets { list-style:none; }
+.tl-bullets li {
+  font-size:13px; color:var(--text2); line-height:1.7;
+  padding:3px 0 3px 1rem; position:relative;
+}
+.tl-bullets li::before {
+  content:'›'; position:absolute; left:0;
+  color:var(--green); font-family:var(--mono);
+}
+
+/* Certs */
+.cert-row {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:10px 0; border-bottom:1px solid var(--border);
+  font-size:13px;
+}
+.cert-row:last-child { border-bottom:none; }
+.cert-name { color:var(--text); }
+.cert-badge {
+  font-family:var(--mono); font-size:9px; letter-spacing:0.12em;
+  text-transform:uppercase; color:var(--amber);
+  background:rgba(245,166,35,0.08); border:1px solid rgba(245,166,35,0.2);
+  padding:2px 8px;
+}
+
+/* =========================================================
+   TESTIMONIALS
+   ========================================================= */
+.testi-grid { display:grid; grid-template-columns:1fr 1fr; gap:1px; border:1px solid var(--border); }
+
+.testi-card {
+  background:var(--bg1); padding:2rem 1.75rem;
+  border-right:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.testi-card:nth-child(2n) { border-right:none; }
+.testi-card:nth-last-child(-n+2) { border-bottom:none; }
+
+.testi-quote {
+  font-family:var(--mono); font-size:18px; color:var(--text4);
+  margin-bottom:0.75rem; display:block;
+}
+.testi-text {
+  font-size:13px; color:var(--text2); line-height:1.8;
+  font-style:italic; margin-bottom:1.25rem;
+}
+.testi-author-name {
+  font-family:var(--mono); font-size:13px; font-weight:500; color:var(--text);
+}
+.testi-author-role {
+  font-family:var(--mono); font-size:10px; color:var(--text3);
+  letter-spacing:0.06em; margin-top:2px;
+}
+
+/* =========================================================
+   CONTACT
+   ========================================================= */
+.contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; }
+
+.contact-info { display:grid; gap:0; border:1px solid var(--border); }
+.ci-row {
+  display:grid; grid-template-columns:100px 1fr;
+  border-bottom:1px solid var(--border); align-items:center;
+}
+.ci-row:last-child { border-bottom:none; }
+.ci-key {
+  font-family:var(--mono); font-size:9px; color:var(--text3);
+  letter-spacing:0.14em; text-transform:uppercase;
+  padding:12px 16px; border-right:1px solid var(--border);
+  background:var(--bg1);
+}
+.ci-val {
+  font-family:var(--mono); font-size:12px; color:var(--text);
+  padding:12px 16px;
+}
+.ci-val a { color:var(--green); text-decoration:none; }
+.ci-val a:hover { text-decoration:underline; }
+
+.contact-form-inner { display:grid; gap:0.75rem; }
+.form-group { display:grid; gap:0.3rem; }
+.form-label {
+  font-family:var(--mono); font-size:10px; color:var(--text3);
+  letter-spacing:0.1em; text-transform:uppercase;
+}
+.form-input, .form-textarea {
+  background:var(--bg1); border:1px solid var(--border2);
+  color:var(--text); font-family:var(--sans); font-size:14px;
+  padding:10px 14px; width:100%; outline:none;
+  transition:border-color .2s var(--ease);
+}
+.form-input:focus, .form-textarea:focus { border-color:var(--green); }
+.form-textarea { min-height:130px; resize:vertical; }
+::placeholder { color:var(--text4); }
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+#footer {
+  border-top:1px solid var(--border); padding:2rem 0;
+}
+.footer-inner {
+  max-width:1140px; margin:0 auto; padding:0 2rem;
+  display:flex; align-items:center; justify-content:space-between;
+  flex-wrap:wrap; gap:1rem;
+}
+.footer-copy {
+  font-family:var(--mono); font-size:11px; color:var(--text3);
+  letter-spacing:0.06em;
+}
+.footer-links {
+  display:flex; gap:1.5rem; list-style:none;
+}
+.footer-links a {
+  font-family:var(--mono); font-size:11px; color:var(--text3);
+  text-decoration:none; letter-spacing:0.06em;
+  transition:color .2s;
+}
+.footer-links a:hover { color:var(--green); }
+
+/* =========================================================
+   FADE-IN ANIMATIONS
+   ========================================================= */
+.fade-in {
+  opacity:0; transform:translateY(20px);
+  transition:opacity .6s var(--ease), transform .6s var(--ease);
+}
+.fade-in.visible { opacity:1; transform:none; }
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width:900px) {
+  .nav-links { display:none; }
+  .hamburger { display:flex; }
+  .metrics-bar { grid-template-columns:repeat(2,1fr); }
+  .demos-grid { grid-template-columns:1fr; }
+  .demo-card { border-right:none !important; border-bottom:1px solid var(--border); }
+  .proj-row { grid-template-columns:1fr; }
+  .proj-id { border-right:none; border-bottom:1px solid var(--border); }
+  .proj-meta { border-left:none; border-top:1px solid var(--border); }
+  .resume-grid { grid-template-columns:1fr; }
+  .dl-grid { grid-template-columns:1fr; }
+  .dl-card { border-right:none !important; }
+  .testi-grid { grid-template-columns:1fr; }
+  .testi-card { border-right:none !important; }
+  .contact-grid { grid-template-columns:1fr; }
+  .about-grid { grid-template-columns:1fr; gap:2rem; }
+  .profile-frame { max-width:200px; margin:0 auto; }
+  .skills-grid { grid-template-columns:1fr; }
+  #hero { min-height:auto; padding:100px 0 70px; }
+}
+
+@media (max-width:480px) {
+  .hero-name { font-size:2rem; }
+  .metrics-bar { grid-template-columns:repeat(2,1fr); }
+  .metric-val { font-size:1.3rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     NAV
+     ========================================================= -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="#hero">SV<em>.io</em></a>
+
+    <ul class="nav-links">
+      <li><a href="#about"     data-i18n="nav_about">About</a></li>
+      <li><a href="#demos"     data-i18n="nav_demos">Demos</a></li>
+      <li><a href="#projects"  data-i18n="nav_projects">Projects</a></li>
+      <li><a href="#resume"    data-i18n="nav_resume">Resume</a></li>
+      <li><a href="#contact"   data-i18n="nav_contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <div class="lang-switch">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="de">DE</button>
+        <button class="lang-btn" data-lang="nl">NL</button>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Drawer -->
+<div id="mobile-drawer">
+  <a href="#about"        data-i18n="nav_about">About</a>
+  <a href="#demos"        data-i18n="nav_demos">Demos</a>
+  <a href="#projects"     data-i18n="nav_projects">Projects</a>
+  <a href="#resume"       data-i18n="nav_resume">Resume</a>
+  <a href="#contact"      data-i18n="nav_contact">Contact</a>
+</div>
+
+<!-- =========================================================
+     HERO
+     ========================================================= -->
+<section id="hero">
+  <div class="wrap">
+
+    <div class="hero-status">
+      <img src="../assets/img/profile.jpg" alt="Suhas Venkat" style="width:62px;height:62px;border-radius:50%;object-fit:cover;object-position:center top;filter:grayscale(20%);border:1px solid var(--border2);flex-shrink:0;">
+      <span class="status-dot"></span>
+      <span data-i18n="hero_status">Available — Berlin · Open to relocating to the Netherlands · MSc Data Science 2026</span>
+    </div>
+
+    <h1 class="hero-name">SUHAS<br><span class="hl">VENKAT</span></h1>
+    <p class="hero-role" data-i18n="hero_role">Data Engineer · Data Analyst · Analytics Engineer</p>
+
+    <p class="hero-desc" data-i18n="hero_desc">
+      3+ years at Tata Consultancy Services delivering enterprise analytics for CFO &amp; CHRO stakeholders. 
+      70+ Power BI dashboards in production. Pipeline latency cut 98% on 1.5M daily records. 
+      MSc Data Science, Berlin (2026) — open to full-time roles.
+    </p>
+
+    <div class="metrics-bar fade-in">
+      <div class="metric">
+        <div class="metric-val">70+</div>
+        <div class="metric-key" data-i18n="m_dashboards">Dashboards Built</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">98%</div>
+        <div class="metric-key" data-i18n="m_latency">Latency Reduced</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">3+</div>
+        <div class="metric-key" data-i18n="m_years">Years Experience</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">1.5M</div>
+        <div class="metric-key" data-i18n="m_records">Records / Day</div>
+      </div>
+    </div>
+
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="#contact" data-i18n="cta_hire">Hire Me</a>
+      <a class="btn btn-ghost" href="#resume" data-i18n="cta_resume">View Resume</a>
+      <a class="btn btn-ghost" href="https://github.com/suhasvenkat" target="_blank">GitHub ↗</a>
+      <a class="btn btn-ghost" href="https://linkedin.com/in/suhas-venkat" target="_blank">LinkedIn ↗</a>
+    </div>
+
+    <!-- Ticker -->
+    <div class="ticker-wrap" style="margin-top:3.5rem">
+      <div class="ticker-track" id="ticker">
+        <!-- items injected by JS -->
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- =========================================================
+     ABOUT
+     ========================================================= -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-label" data-i18n="sec_about">About</div>
+    <div class="sec-rule"></div>
+
+    <div class="about-grid fade-in">
+
+      <!-- Photo column -->
+      <div>
+        <div class="profile-frame">
+          <img class="profile-img" src="../assets/img/profile.jpg" alt="Suhas Venkat">
+        </div>
+        <div class="profile-tag">Suhas Venkat · Berlin</div>
+      </div>
+
+      <div class="about-body">
+        <p data-i18n="about_p1">
+          Data professional with a rare combination: 3+ years of enterprise analytics delivery at TCS 
+          plus hands-on ML engineering. I've shipped 70+ dashboards consumed daily by CFOs and CHROs, 
+          rebuilt ETL pipelines that process 1.5M records a day, and led a team with zero critical 
+          production incidents.
+        </p>
+        <p data-i18n="about_p2">
+          Completed my MSc in Data Science at University of Europe for Applied Sciences in Berlin (2026),
+          with a thesis on LLM agents for support email and research on GNN architectures for building energy forecasting. PL-300 certified, pursuing DP-600. 
+          English fluent, German B1.
+        </p>
+        <p style="margin-top:1.5rem;">
+          <span class="status-badge" data-i18n="status_open">Open to Full-time roles</span>
+        </p>
+
+        <div class="skills-grid" style="margin-top:2rem">
+          <div class="skill-chip">Power BI / DAX <span class="sk-level">Expert</span></div>
+          <div class="skill-chip">SQL / PostgreSQL <span class="sk-level">Expert</span></div>
+          <div class="skill-chip">Python / Pandas <span class="sk-level">Advanced</span></div>
+          <div class="skill-chip">dbt (Core & Cloud) <span class="sk-level">Advanced</span></div>
+          <div class="skill-chip">Snowflake <span class="sk-level">Advanced</span></div>
+          <div class="skill-chip">Azure Data Factory <span class="sk-level">Advanced</span></div>
+          <div class="skill-chip">LangChain / RAG <span class="sk-level">Proficient</span></div>
+          <div class="skill-chip">Airflow / Docker <span class="sk-level">Proficient</span></div>
+          <div class="skill-chip">PyTorch / TensorFlow <span class="sk-level">Proficient</span></div>
+          <div class="skill-chip">FastAPI <span class="sk-level">Proficient</span></div>
+        </div>
+      </div>
+
+      <div>
+        <table class="meta-table">
+          <tr><td data-i18n="meta_location">Location</td><td>Berlin, Germany</td></tr>
+          <tr><td data-i18n="meta_phone">Phone</td><td><a href="tel:+4915510529979" style="color:var(--text);text-decoration:none">+49 155 105 299 79</a></td></tr>
+          <tr><td data-i18n="meta_email">Email</td><td><a href="mailto:suhasvenkat265@gmail.com" style="color:var(--green);text-decoration:none">suhasvenkat265@gmail.com</a></td></tr>
+          <tr><td data-i18n="meta_degree">Degree</td><td data-i18n="meta_degree_val">MSc Data Science, 2026</td></tr>
+          <tr><td data-i18n="meta_cert">Cert</td><td>Microsoft PL-300</td></tr>
+          <tr><td data-i18n="meta_lang">Languages</td><td data-i18n="meta_lang_val">English (Fluent), German (B1)</td></tr>
+          <tr><td data-i18n="meta_github">GitHub</td><td><a href="https://github.com/suhasvenkat" target="_blank" style="color:var(--green);text-decoration:none">github.com/suhasvenkat</a></td></tr>
+          <tr><td>LinkedIn</td><td><a href="https://linkedin.com/in/suhas-venkat" target="_blank" style="color:var(--green);text-decoration:none">in/suhas-venkat</a></td></tr>
+          <tr><td data-i18n="meta_status">Status</td><td><span class="status-badge" data-i18n="status_avail">Available</span></td></tr>
+        </table>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     LIVE DEMOS
+     ========================================================= -->
+<section id="demos">
+  <div class="wrap">
+    <div class="sec-label" data-i18n="sec_demos">Live Demos</div>
+    <div class="sec-rule"></div>
+
+    <div class="demos-grid fade-in">
+
+      <a class="demo-card" href="https://supportmailagent-fkhguftdphxuvvhkkj7fmh.streamlit.app" target="_blank">
+        <span class="demo-tag" data-i18n="tag_llm">LLM · RAG</span>
+        <div class="demo-title" data-i18n="demo1_title">Support Mail Agent</div>
+        <div class="demo-desc" data-i18n="demo1_desc">MSc thesis RAG agent — LangGraph intent classification (Mistral-7B), FAISS knowledge-base retrieval, confidence-aware human escalation.</div>
+        <div class="demo-tech">LangGraph · LangChain · FAISS · FastAPI · Streamlit</div>
+        <span class="demo-arrow">↗ VIEW LIVE DEMO</span>
+      </a>
+
+      <a class="demo-card" href="https://bone-fracture-detection-ayxoamgewsy78kfc5ajtxp.streamlit.app/" target="_blank">
+        <span class="demo-tag" data-i18n="tag_cv">Computer Vision</span>
+        <div class="demo-title" data-i18n="demo2_title">Bone Fracture Detection</div>
+        <div class="demo-desc" data-i18n="demo2_desc">88% accuracy on 40K X-ray images. Fine-tuned ResNet-50 with custom augmentation pipeline and real-time inference via Streamlit.</div>
+        <div class="demo-tech">TensorFlow · ResNet-50 · OpenCV · Streamlit</div>
+        <span class="demo-arrow">↗ VIEW LIVE DEMO</span>
+      </a>
+
+      <a class="demo-card" href="https://github.com/suhasvenkat/dbt-snowflake-pipeline" target="_blank">
+        <span class="demo-tag" data-i18n="tag_de">Data Engineering</span>
+        <div class="demo-title" data-i18n="demo3_title">dbt Snowflake Pipeline</div>
+        <div class="demo-desc" data-i18n="demo3_desc">Medallion architecture (bronze/silver/gold), SCD Type 2, incremental models. AWS S3 → Snowflake → dbt with full data quality testing.</div>
+        <div class="demo-tech">dbt · Snowflake · AWS S3 · SQL</div>
+        <span class="demo-arrow">↗ VIEW ON GITHUB</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     PROJECTS
+     ========================================================= -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-label" data-i18n="sec_projects">Projects</div>
+    <div class="sec-rule"></div>
+
+    <div class="projects-list fade-in">
+
+      <div class="proj-row">
+        <div class="proj-id">
+          <div class="proj-num">01 / 06</div>
+          <div class="proj-name" data-i18n="proj1_name">Energy Forecasting Research</div>
+          <div class="proj-category">MSc Research</div>
+        </div>
+        <div class="proj-body">
+          <p class="proj-desc" data-i18n="proj1_desc">MSc research project comparing LSTM, Transformer, GNN, and SSL architectures for building energy forecasting on the ASHRAE dataset (1,000+ buildings). GCN outperformed temporal models at aggregate forecasting. SSL pretraining significantly improved robustness under sensor-failure scenarios.</p>
+        </div>
+        <div class="proj-meta">
+          <div class="proj-stack">PyTorch · TensorFlow · GNN · LSTM · Transformers · SSL</div>
+          <a class="proj-link" href="https://github.com/suhasvenkat/energy-forecasting-research" target="_blank">↗ GitHub</a>
+        </div>
+      </div>
+
+      <div class="proj-row">
+        <div class="proj-id">
+          <div class="proj-num">02 / 06</div>
+          <div class="proj-name" data-i18n="proj2_name">Support Mail Agent</div>
+          <div class="proj-category">LLM · MSc Thesis</div>
+        </div>
+        <div class="proj-body">
+          <p class="proj-desc" data-i18n="proj2_desc">MSc thesis: a five-node LangGraph + RAG pipeline for customer-support email. Mistral-7B classifies intent across 6 categories, FAISS retrieves knowledge-base context for the drafted reply, and a confidence-aware escalator hands uncertain cases to a human. Evaluated on a 1,200-email benchmark.</p>
+        </div>
+        <div class="proj-meta">
+          <div class="proj-stack">LangGraph · Mistral-7B · FAISS · FastAPI · Streamlit</div>
+          <a class="proj-link" href="https://github.com/suhasvenkat/Support_Mail_Agent" target="_blank">↗ GitHub</a>
+          <a class="proj-link" href="https://supportmailagent-fkhguftdphxuvvhkkj7fmh.streamlit.app" target="_blank">↗ Live Demo</a>
+        </div>
+      </div>
+
+      <div class="proj-row">
+        <div class="proj-id">
+          <div class="proj-num">03 / 06</div>
+          <div class="proj-name" data-i18n="proj3_name">Bone Fracture Detection</div>
+          <div class="proj-category">Deep Learning</div>
+        </div>
+        <div class="proj-body">
+          <p class="proj-desc" data-i18n="proj3_desc">88% accuracy on 40,000 X-ray images. Fine-tuned ResNet-50 with custom augmentation pipeline including rotation, flipping, and contrast normalization. Deployed as real-time Streamlit application.</p>
+        </div>
+        <div class="proj-meta">
+          <div class="proj-stack">TensorFlow · ResNet-50 · OpenCV · Streamlit · Python</div>
+          <a class="proj-link" href="https://github.com/suhasvenkat/bone-fracture-detection" target="_blank">↗ GitHub</a>
+        </div>
+      </div>
+
+      <div class="proj-row">
+        <div class="proj-id">
+          <div class="proj-num">04 / 06</div>
+          <div class="proj-name" data-i18n="proj4_name">dbt Snowflake Pipeline</div>
+          <div class="proj-category">Data Engineering</div>
+        </div>
+        <div class="proj-body">
+          <p class="proj-desc" data-i18n="proj4_desc">End-to-end ELT pipeline using medallion architecture (bronze/silver/gold). AWS S3 → Snowflake ingestion → dbt Core transformations with SCD Type 2 slowly changing dimensions and comprehensive dbt test coverage for data quality.</p>
+        </div>
+        <div class="proj-meta">
+          <div class="proj-stack">dbt Core · Snowflake · AWS S3 · SQL · Dimensional Modeling</div>
+          <a class="proj-link" href="https://github.com/suhasvenkat/dbt-snowflake-pipeline" target="_blank">↗ GitHub</a>
+        </div>
+      </div>
+
+      <div class="proj-row">
+        <div class="proj-id">
+          <div class="proj-num">05 / 06</div>
+          <div class="proj-name" data-i18n="proj5_name">Airflow Energy Forecasting Pipeline</div>
+          <div class="proj-category">Data Engineering · MLOps</div>
+        </div>
+        <div class="proj-body">
+          <p class="proj-desc" data-i18n="proj5_desc">End-to-end pipeline for my MSc energy research: CSV ingestion → scheduled Airflow DAG → PostgreSQL → LSTM, Transformer and SSL model training on the ASHRAE dataset. Fully containerised with Docker.</p>
+        </div>
+        <div class="proj-meta">
+          <div class="proj-stack">Airflow · PostgreSQL · Docker · Python</div>
+          <a class="proj-link" href="https://github.com/suhasvenkat/airflow-weather-pipeline" target="_blank">↗ GitHub</a>
+        </div>
+      </div>
+
+      <div class="proj-row">
+        <div class="proj-id">
+          <div class="proj-num">06 / 06</div>
+          <div class="proj-name" data-i18n="proj6_name">LeetCode DSA Practice</div>
+          <div class="proj-category">Algorithms</div>
+        </div>
+        <div class="proj-body">
+          <p class="proj-desc" data-i18n="proj6_desc">200+ problems solved covering arrays, trees, graphs, dynamic programming, and advanced SQL. Consistent practice in Python with focus on optimal time and space complexity.</p>
+        </div>
+        <div class="proj-meta">
+          <div class="proj-stack">Python · SQL · Algorithms · Data Structures</div>
+          <a class="proj-link" href="https://leetcode.com/u/suhas121/" target="_blank">↗ LeetCode Profile</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     RESUME
+     ========================================================= -->
+<section id="resume">
+  <div class="wrap">
+    <div class="sec-label" data-i18n="sec_resume">Resume</div>
+    <div class="sec-rule"></div>
+
+    <!-- Download grid -->
+    <p style="font-family:var(--mono);font-size:11px;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1rem" data-i18n="dl_heading">Download Resume — Tailored by Role</p>
+    <div class="dl-grid fade-in">
+      <a class="dl-card" href="../assets/files/Suhas_Venkat_DataAnalyst_REBUILT.pdf" download>
+        <div class="dl-label" data-i18n="dl_lbl">Resume PDF</div>
+        <div class="dl-role" data-i18n="dl1_role">Data Analyst</div>
+        <div class="dl-btn">↓ Download</div>
+      </a>
+      <a class="dl-card" href="../assets/files/Suhas_Venkat_AnalyticsEngineer_REBUILT.pdf" download>
+        <div class="dl-label" data-i18n="dl_lbl">Resume PDF</div>
+        <div class="dl-role" data-i18n="dl2_role">Analytics Engineer</div>
+        <div class="dl-btn">↓ Download</div>
+      </a>
+      <a class="dl-card" href="../assets/files/Suhas_Venkat_MLEngineer_REBUILT.pdf" download>
+        <div class="dl-label" data-i18n="dl_lbl">Resume PDF</div>
+        <div class="dl-role" data-i18n="dl3_role">ML Engineer</div>
+        <div class="dl-btn">↓ Download</div>
+      </a>
+    </div>
+
+    <div class="resume-grid" style="margin-top:3rem">
+
+      <!-- Timeline -->
+      <div>
+        <p style="font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:1.5rem" data-i18n="exp_heading">Experience</p>
+        <div class="timeline fade-in">
+
+          <div class="tl-item active">
+            <div class="tl-date">Jan 2023 – Aug 2025</div>
+            <div class="tl-role" data-i18n="exp1_role">Data Analyst &amp; Team Lead</div>
+            <div class="tl-org">Tata Consultancy Services, India</div>
+            <ul class="tl-bullets">
+              <li data-i18n="exp1_b1">Delivered 70+ dashboards for CFO/CHRO teams by consolidating 15 fragmented Excel reports into a unified Power BI semantic layer — cutting ad-hoc data requests 40%.</li>
+              <li data-i18n="exp1_b2">Reduced ETL latency 98% (3 hr → 3 min) on 1.5M daily records by redesigning SQL and Azure Data Factory pipelines — saving ~500 engineering hours/year.</li>
+              <li data-i18n="exp1_b3">Identified 3 revenue gaps via cohort and variance analysis on transaction data; 2 actioned by VP-level stakeholders the following quarter.</li>
+              <li data-i18n="exp1_b4">Standardized KPIs across 4 business units via Power BI semantic models and unified dbt metrics layer. Three consecutive A-band performance ratings.</li>
+            </ul>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-date">Aug 2022 – Dec 2022</div>
+            <div class="tl-role" data-i18n="exp2_role">Data Analyst</div>
+            <div class="tl-org">Tata Consultancy Services, India</div>
+            <ul class="tl-bullets">
+              <li data-i18n="exp2_b1">Built 8+ dashboards for supply chain reporting. Processed 1.5M+ records daily. Joined as graduate hire and ramped to full delivery within 6 weeks.</li>
+            </ul>
+          </div>
+
+        </div>
+
+        <p style="font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:0.14em;text-transform:uppercase;margin:2.5rem 0 1rem" data-i18n="edu_heading">Education</p>
+        <div class="timeline fade-in">
+          <div class="tl-item active">
+            <div class="tl-date">Aug 2025 – Aug 2026</div>
+            <div class="tl-role" data-i18n="edu1_role">MSc Data Science</div>
+            <div class="tl-org">University of Europe for Applied Sciences, Berlin</div>
+            <ul class="tl-bullets">
+              <li data-i18n="edu1_b1">Machine Learning · Statistical Modeling · Data Engineering · BI · Deep Learning for Time Series</li>
+            </ul>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">2018 – 2022</div>
+            <div class="tl-role" data-i18n="edu2_role">BE Civil Engineering</div>
+            <div class="tl-org">Sahyadri College of Engineering, India</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Certs + Skills detail -->
+      <div>
+        <p style="font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:1.5rem" data-i18n="cert_heading">Certifications &amp; Achievements</p>
+        <div style="border:1px solid var(--border);margin-bottom:2rem">
+          <div class="cert-row" style="padding:12px 16px">
+            <span class="cert-name">Microsoft PL-300 — Power BI Data Analyst</span>
+            <span class="cert-badge">Certified</span>
+          </div>
+          <div class="cert-row" style="padding:12px 16px">
+            <span class="cert-name" data-i18n="cert2">DP-600 — Microsoft Fabric Analytics (Pursuing)</span>
+            <span class="cert-badge" style="color:var(--blue);background:rgba(61,142,240,0.08);border-color:rgba(61,142,240,0.2)" data-i18n="cert_inprog">In Progress</span>
+          </div>
+          <div class="cert-row" style="padding:12px 16px">
+            <span class="cert-name" data-i18n="cert3">TCS — 3 Consecutive A-Band Ratings</span>
+            <span class="cert-badge">Awarded</span>
+          </div>
+          <div class="cert-row" style="padding:12px 16px">
+            <span class="cert-name" data-i18n="cert4">LeetCode — 200+ Problems Solved</span>
+            <span class="cert-badge">Active</span>
+          </div>
+        </div>
+
+        <p style="font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:1rem" data-i18n="stack_heading">Full Tech Stack</p>
+        <div style="border:1px solid var(--border)">
+          <div class="ci-row">
+            <div class="ci-key">BI</div>
+            <div class="ci-val" style="font-size:11px">Power BI (PL-300, DAX, Power Query, Semantic Models) · Tableau · Excel (Advanced)</div>
+          </div>
+          <div class="ci-row">
+            <div class="ci-key">SQL</div>
+            <div class="ci-val" style="font-size:11px">Advanced SQL · PostgreSQL · MySQL · Snowflake · Dimensional Modeling · dbt</div>
+          </div>
+          <div class="ci-row">
+            <div class="ci-key">Python</div>
+            <div class="ci-val" style="font-size:11px">Pandas · NumPy · Scikit-learn · PyTorch · TensorFlow · OpenCV · LangChain</div>
+          </div>
+          <div class="ci-row">
+            <div class="ci-key">Infra</div>
+            <div class="ci-val" style="font-size:11px">Airflow · Azure Data Factory · AWS (S3) · Databricks (learning) · Microsoft Fabric · Docker · FastAPI · Git · Linux</div>
+          </div>
+          <div class="ci-row">
+            <div class="ci-key">ML/AI</div>
+            <div class="ci-val" style="font-size:11px">LangGraph · RAG · FAISS · XGBoost · ResNet · LSTM · GNN · Transformers</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================================================
+     CONTACT
+     ========================================================= -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-label" data-i18n="sec_contact">Contact</div>
+    <div class="sec-rule"></div>
+
+    <div class="contact-grid fade-in">
+
+      <div>
+        <p style="color:var(--text2);font-size:15px;line-height:1.85;margin-bottom:2rem" data-i18n="contact_intro">Open to full-time Data Engineering and analytics roles in the Netherlands (relocating) and remote. Response time &lt;24 hours.</p>
+        <div class="contact-info">
+          <div class="ci-row"><div class="ci-key" data-i18n="c_loc">Location</div><div class="ci-val">Berlin, Germany</div></div>
+          <div class="ci-row"><div class="ci-key">Email</div><div class="ci-val"><a href="mailto:suhasvenkat265@gmail.com">suhasvenkat265@gmail.com</a></div></div>
+          <div class="ci-row"><div class="ci-key" data-i18n="c_phone">Phone</div><div class="ci-val"><a href="tel:+4915510529979" style="color:var(--text)">+49 155 105 299 79</a></div></div>
+          <div class="ci-row"><div class="ci-key">LinkedIn</div><div class="ci-val"><a href="https://linkedin.com/in/suhas-venkat" target="_blank">in/suhas-venkat</a></div></div>
+          <div class="ci-row"><div class="ci-key">GitHub</div><div class="ci-val"><a href="https://github.com/suhasvenkat" target="_blank">github.com/suhasvenkat</a></div></div>
+        </div>
+      </div>
+
+      <div>
+        <form class="contact-form-inner" id="contact-form">
+          <div class="form-group">
+            <label class="form-label" data-i18n="f_name">Name</label>
+            <input class="form-input" type="text" name="name" required placeholder="Jane Smith">
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="f_email">Email</label>
+            <input class="form-input" type="email" name="email" required placeholder="jane@company.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="f_subject">Subject</label>
+            <input class="form-input" type="text" name="subject" placeholder="Data Engineer role — 2027">
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="f_msg">Message</label>
+            <textarea class="form-textarea" name="message" required placeholder="Hi Suhas..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" data-i18n="f_send">Send Message ↗</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     FOOTER
+     ========================================================= -->
+<footer id="footer">
+  <div class="footer-inner">
+    <p class="footer-copy">
+      <span style="color:var(--green);font-weight:500">Suhas Venkat</span>
+      <span style="color:var(--text4)"> · </span>
+      <span data-i18n="footer_copy">Data Engineer · Data Analyst · Analytics Engineer · Berlin</span>
+      <span style="color:var(--text4)"> · 2026</span>
+    </p>
+    <ul class="footer-links">
+      <li><a href="https://linkedin.com/in/suhas-venkat" target="_blank">LinkedIn</a></li>
+      <li><a href="https://github.com/suhasvenkat" target="_blank">GitHub</a></li>
+      <li><a href="mailto:suhasvenkat265@gmail.com">Email</a></li>
+    </ul>
+  </div>
+</footer>
+
+<!-- =========================================================
+     I18N DATA
+     ========================================================= -->
+<script>
+const I18N = {
+  en: {
+    nav_about:"About", nav_demos:"Live Demos", nav_projects:"Projects",
+    nav_resume:"Resume", nav_testi:"Testimonials", nav_contact:"Contact",
+    hero_status:"Available — Berlin · Open to relocating to the Netherlands · MSc Data Science 2026",
+    hero_role:"Data Engineer · Data Analyst · Analytics Engineer",
+    hero_desc:"3+ years at Tata Consultancy Services delivering enterprise analytics for CFO & CHRO stakeholders. 70+ Power BI dashboards in production. Pipeline latency cut 98% on 1.5M daily records. MSc Data Science, Berlin (2026) — open to full-time roles.",
+    m_dashboards:"Dashboards Built", m_latency:"Latency Reduced", m_years:"Years Experience", m_records:"Records / Day",
+    cta_hire:"Hire Me", cta_resume:"View Resume",
+    sec_about:"About", sec_demos:"Live Demos", sec_projects:"Projects", sec_resume:"Resume", sec_testi:"Testimonials", sec_contact:"Contact",
+    about_p1:"Data professional with a rare combination: 3+ years of enterprise analytics delivery at TCS plus hands-on ML engineering. I've shipped 70+ dashboards consumed daily by CFOs and CHROs, rebuilt ETL pipelines that process 1.5M records a day, and led a team with zero critical production incidents.",
+    about_p2:"Completed my MSc in Data Science at University of Europe for Applied Sciences in Berlin (2026), with a thesis on LLM agents for support email and research on GNN architectures for building energy forecasting. PL-300 certified, pursuing DP-600. English fluent, German B1.",
+    status_open:"Open to Full-time roles", status_avail:"Available",
+    meta_location:"Location", meta_phone:"Phone", meta_email:"Email",
+    meta_degree:"Degree", meta_degree_val:"MSc Data Science, 2026",
+    meta_cert:"Cert", meta_lang:"Languages", meta_lang_val:"English (Fluent), German (B1)", meta_github:"GitHub", meta_status:"Status",
+    tag_llm:"LLM · RAG", tag_cv:"Computer Vision", tag_de:"Data Engineering",
+    demo1_title:"Support Mail Agent", demo1_desc:"MSc thesis RAG agent — LangGraph intent classification (Mistral-7B), FAISS knowledge-base retrieval, confidence-aware human escalation.",
+    demo2_title:"Bone Fracture Detection", demo2_desc:"88% accuracy on 40K X-ray images. Fine-tuned ResNet-50 with custom augmentation pipeline and real-time inference via Streamlit.",
+    demo3_title:"dbt Snowflake Pipeline", demo3_desc:"Medallion architecture (bronze/silver/gold), SCD Type 2, incremental models. AWS S3 → Snowflake → dbt with full data quality testing.",
+    proj1_name:"Energy Forecasting Research", proj1_desc:"MSc research project comparing LSTM, Transformer, GNN, and SSL architectures for building energy forecasting on the ASHRAE dataset (1,000+ buildings). GCN outperformed temporal models at aggregate forecasting. SSL pretraining significantly improved robustness under sensor-failure scenarios.",
+    proj2_name:"Support Mail Agent", proj2_desc:"MSc thesis: a five-node LangGraph + RAG pipeline for customer-support email. Mistral-7B classifies intent across 6 categories, FAISS retrieves knowledge-base context for the drafted reply, and a confidence-aware escalator hands uncertain cases to a human. Evaluated on a 1,200-email benchmark.",
+    proj3_name:"Bone Fracture Detection", proj3_desc:"88% accuracy on 40,000 X-ray images. Fine-tuned ResNet-50 with custom augmentation pipeline including rotation, flipping, and contrast normalization. Deployed as real-time Streamlit application.",
+    proj4_name:"dbt Snowflake Pipeline", proj4_desc:"End-to-end ELT pipeline using medallion architecture (bronze/silver/gold). AWS S3 → Snowflake ingestion → dbt Core transformations with SCD Type 2 slowly changing dimensions and comprehensive dbt test coverage for data quality.",
+    proj5_name:"Airflow Energy Forecasting Pipeline", proj5_desc:"End-to-end pipeline for my MSc energy research: CSV ingestion → scheduled Airflow DAG → PostgreSQL → LSTM, Transformer and SSL model training on the ASHRAE dataset. Fully containerised with Docker.",
+    proj6_name:"LeetCode DSA Practice", proj6_desc:"200+ problems solved covering arrays, trees, graphs, dynamic programming, and advanced SQL. Consistent practice in Python with focus on optimal time and space complexity.",
+    dl_heading:"Download Resume — Tailored by Role", dl_lbl:"Resume PDF",
+    dl1_role:"Data Analyst", dl2_role:"Analytics Engineer", dl3_role:"ML Engineer",
+    exp_heading:"Experience", edu_heading:"Education", cert_heading:"Certifications & Achievements", stack_heading:"Full Tech Stack",
+    exp1_role:"Data Analyst & Team Lead",
+    exp1_b1:"Delivered 70+ dashboards for CFO/CHRO teams by consolidating 15 fragmented Excel reports into a unified Power BI semantic layer — cutting ad-hoc data requests 40%.",
+    exp1_b2:"Reduced ETL latency 98% (3 hr → 3 min) on 1.5M daily records by redesigning SQL and Azure Data Factory pipelines — saving ~500 engineering hours/year.",
+    exp1_b3:"Identified 3 revenue gaps via cohort and variance analysis on transaction data; 2 actioned by VP-level stakeholders the following quarter.",
+    exp1_b4:"Standardized KPIs across 4 business units via Power BI semantic models and unified dbt metrics layer. Three consecutive A-band performance ratings.",
+    exp2_role:"Data Analyst",
+    exp2_b1:"Built 8+ dashboards for supply chain reporting. Processed 1.5M+ records daily. Joined as graduate hire and ramped to full delivery within 6 weeks.",
+    edu1_role:"MSc Data Science", edu1_b1:"Machine Learning · Statistical Modeling · Data Engineering · BI · Deep Learning for Time Series",
+    edu2_role:"BE Civil Engineering",
+    cert2:"DP-600 — Microsoft Fabric Analytics (Pursuing)", cert_inprog:"In Progress",
+    cert3:"TCS — 3 Consecutive A-Band Ratings", cert4:"LeetCode — 200+ Problems Solved",
+    t_connect:"Want to work together?", t_cta:"Get in Touch",
+    contact_intro:"Open to full-time Data Engineering and analytics roles in the Netherlands (relocating) and remote. Response time <24 hours.",
+    c_loc:"Location", c_phone:"Phone",
+    f_name:"Name", f_email:"Email", f_subject:"Subject", f_msg:"Message", f_send:"Send Message ↗",
+    footer_copy:"Data Engineer · Data Analyst · Analytics Engineer · Berlin"
+  },
+  de: {
+    nav_about:"Über mich", nav_demos:"Live Demos", nav_projects:"Projekte",
+    nav_resume:"Lebenslauf", nav_testi:"Referenzen", nav_contact:"Kontakt",
+    hero_status:"Verfügbar — Berlin · Umzug in die Niederlande möglich · MSc Data Science 2026",
+    hero_role:"Data Engineer · Data Analyst · Analytics Engineer",
+    hero_desc:"3+ Jahre bei Tata Consultancy Services mit Enterprise Analytics für CFO- und CHRO-Stakeholder. 70+ Power-BI-Dashboards in Produktion. Pipeline-Latenz um 98% auf 1,5 Mio. Datensätzen/Tag reduziert. MSc Data Science, Berlin (2026) — offen für Vollzeitstellen.",
+    m_dashboards:"Dashboards erstellt", m_latency:"Latenz reduziert", m_years:"Jahre Erfahrung", m_records:"Datensätze / Tag",
+    cta_hire:"Kontakt aufnehmen", cta_resume:"Lebenslauf ansehen",
+    sec_about:"Über mich", sec_demos:"Live Demos", sec_projects:"Projekte", sec_resume:"Lebenslauf", sec_testi:"Referenzen", sec_contact:"Kontakt",
+    about_p1:"Data Professional mit seltener Kombination: 3+ Jahre Enterprise-Analytics-Lieferung bei TCS und praktisches ML-Engineering. Ich habe 70+ Dashboards geliefert, die täglich von CFOs und CHROs genutzt werden, ETL-Pipelines für 1,5 Mio. Datensätze pro Tag neu aufgebaut und ein Team ohne kritische Produktionsausfälle geleitet.",
+    about_p2:"MSc Data Science an der University of Europe for Applied Sciences in Berlin abgeschlossen (2026), mit einer Thesis zu LLM-Agenten für Support-E-Mails und Forschung zu GNN-Architekturen für Gebäudeenergievorhersage. PL-300 zertifiziert, DP-600 in Vorbereitung. Englisch fließend, Deutsch B1.",
+    status_open:"Offen für Vollzeitstellen", status_avail:"Verfügbar",
+    meta_location:"Standort", meta_phone:"Telefon", meta_email:"E-Mail",
+    meta_degree:"Abschluss", meta_degree_val:"MSc Data Science, 2026",
+    meta_cert:"Zertifikat", meta_lang:"Sprachen", meta_lang_val:"Englisch (fließend), Deutsch (B1)", meta_github:"GitHub", meta_status:"Status",
+    tag_llm:"LLM · RAG", tag_cv:"Computer Vision", tag_de:"Data Engineering",
+    demo1_title:"Support Mail Agent", demo1_desc:"MSc-Thesis RAG-Agent — LangGraph-Intentklassifizierung (Mistral-7B), FAISS-Wissensbasis-Suche, konfidenzbasierte Eskalation an Menschen.",
+    demo2_title:"Knochenbruch-Erkennung", demo2_desc:"88% Genauigkeit bei 40.000 Röntgenbildern. Feinabgestimmtes ResNet-50 mit benutzerdefinierter Augmentierungspipeline und Echtzeit-Inferenz.",
+    demo3_title:"dbt Snowflake Pipeline", demo3_desc:"Medallion-Architektur (Bronze/Silber/Gold), SCD Typ 2, inkrementelle Modelle. AWS S3 → Snowflake → dbt mit vollständigen Datenqualitätstests.",
+    proj1_name:"Energievorhersage-Forschung", proj1_desc:"MSc-Forschungsprojekt: Vergleich von LSTM-, Transformer-, GNN- und SSL-Architekturen für Gebäudeenergievorhersage auf dem ASHRAE-Datensatz (1.000+ Gebäude). GCN übertraf zeitliche Modelle bei aggregierter Vorhersage. SSL-Pretraining verbesserte die Robustheit bei Sensorausfällen deutlich.",
+    proj2_name:"Support Mail Agent", proj2_desc:"MSc-Thesis: eine LangGraph-+-RAG-Pipeline mit fünf Knoten für Kundensupport-E-Mails. Mistral-7B klassifiziert die Absicht in 6 Kategorien, FAISS liefert Wissensbasis-Kontext für die Antwort, und ein konfidenzbasierter Eskalator übergibt unsichere Fälle an einen Menschen. Evaluiert auf einem Benchmark mit 1.200 E-Mails.",
+    proj3_name:"Knochenbruch-Erkennung", proj3_desc:"88% Genauigkeit bei 40.000 Röntgenbildern. Feinabgestimmtes ResNet-50 mit benutzerdefinierter Augmentierungspipeline. Als Echtzeit-Streamlit-Anwendung deployed.",
+    proj4_name:"dbt Snowflake Pipeline", proj4_desc:"End-to-End-ELT-Pipeline mit Medallion-Architektur. AWS S3 → Snowflake → dbt Core mit SCD-Typ-2-Dimensionen und umfassender Datenqualitätsprüfung.",
+    proj5_name:"Airflow-Energievorhersage-Pipeline", proj5_desc:"End-to-End-Pipeline für meine MSc-Energieforschung: CSV-Ingestion → geplanter Airflow-DAG → PostgreSQL → Training von LSTM-, Transformer- und SSL-Modellen auf dem ASHRAE-Datensatz. Vollständig containerisiert mit Docker.",
+    proj6_name:"LeetCode DSA Übungen", proj6_desc:"200+ gelöste Aufgaben zu Arrays, Bäumen, Graphen, dynamischer Programmierung und Advanced SQL. Konsequentes Üben in Python mit Fokus auf optimale Zeit- und Raumkomplexität.",
+    dl_heading:"Lebenslauf herunterladen — nach Stelle zugeschnitten", dl_lbl:"Lebenslauf PDF",
+    dl1_role:"Data Analyst", dl2_role:"Analytics Engineer", dl3_role:"ML Engineer",
+    exp_heading:"Berufserfahrung", edu_heading:"Ausbildung", cert_heading:"Zertifikate & Auszeichnungen", stack_heading:"Technologie-Stack",
+    exp1_role:"Data Analyst & Teamleiter",
+    exp1_b1:"70+ Dashboards für CFO/CHRO-Teams geliefert durch Konsolidierung von 15 fragmentierten Excel-Berichten in eine einheitliche Power BI Semantic Layer — Ad-hoc-Datenanfragen um 40% reduziert.",
+    exp1_b2:"ETL-Latenz um 98% reduziert (3 Std. → 3 Min.) bei 1,5 Mio. täglichen Datensätzen durch Neugestaltung der SQL- und Azure Data Factory-Pipelines — ca. 500 Engineering-Stunden/Jahr gespart.",
+    exp1_b3:"3 Umsatzlücken via Kohortenanalyse identifiziert; 2 davon im Folgequartal von VP-Stakeholdern umgesetzt.",
+    exp1_b4:"KPIs über 4 Geschäftsbereiche via Power BI Semantic Models und dbt-Metriklayer standardisiert. Drei aufeinanderfolgende A-Band-Bewertungen.",
+    exp2_role:"Data Analyst",
+    exp2_b1:"8+ Dashboards für Supply-Chain-Reporting erstellt. 1,5 Mio.+ Datensätze täglich verarbeitet. Als Hochschulabsolvent eingestellt und innerhalb von 6 Wochen vollständig produktiv.",
+    edu1_role:"MSc Data Science", edu1_b1:"Machine Learning · Statistische Modellierung · Data Engineering · BI · Deep Learning für Zeitreihen",
+    edu2_role:"Bachelor Bauingenieurwesen",
+    cert2:"DP-600 — Microsoft Fabric Analytics (in Vorbereitung)", cert_inprog:"In Bearbeitung",
+    cert3:"TCS — 3 aufeinanderfolgende A-Band-Bewertungen", cert4:"LeetCode — 200+ gelöste Aufgaben",
+    t_connect:"Möchten Sie zusammenarbeiten?", t_cta:"Kontakt aufnehmen",
+    contact_intro:"Offen für Vollzeitstellen in Data Engineering und Analytics in den Niederlanden (mit Umzug) und Remote. Antwortzeit <24 Stunden.",
+    c_loc:"Standort", c_phone:"Telefon",
+    f_name:"Name", f_email:"E-Mail", f_subject:"Betreff", f_msg:"Nachricht", f_send:"Nachricht senden ↗",
+    footer_copy:"Data Engineer · Data Analyst · Analytics Engineer · Berlin"
+  },
+  nl: {
+    nav_about:"Over mij", nav_demos:"Live Demo's", nav_projects:"Projecten",
+    nav_resume:"CV", nav_testi:"Aanbevelingen", nav_contact:"Contact",
+    hero_status:"Beschikbaar — Berlijn · Bereid te verhuizen naar Nederland · MSc Data Science 2026",
+    hero_role:"Data Engineer · Data Analyst · Analytics Engineer",
+    hero_desc:"3+ jaar bij Tata Consultancy Services met enterprise analytics voor CFO- en CHRO-stakeholders. 70+ Power BI-dashboards in productie. Pipeline-latentie met 98% verminderd op 1,5 miljoen records/dag. MSc Data Science, Berlijn (2026) — open voor fulltime functies.",
+    m_dashboards:"Dashboards gebouwd", m_latency:"Latentie verminderd", m_years:"Jaar ervaring", m_records:"Records / dag",
+    cta_hire:"Neem contact op", cta_resume:"Bekijk CV",
+    sec_about:"Over mij", sec_demos:"Live Demo's", sec_projects:"Projecten", sec_resume:"CV", sec_testi:"Aanbevelingen", sec_contact:"Contact",
+    about_p1:"Data professional met een zeldzame combinatie: 3+ jaar enterprise analytics bij TCS plus praktische ML-engineering. Ik heb 70+ dashboards geleverd die dagelijks worden gebruikt door CFO's en CHRO's, ETL-pipelines herbouwd die 1,5 miljoen records per dag verwerken, en een team geleid zonder kritieke productie-incidenten.",
+    about_p2:"MSc Data Science afgerond aan de University of Europe for Applied Sciences in Berlijn (2026), met een scriptie over LLM-agents voor support-e-mail en onderzoek naar GNN-architecturen voor energievoorspelling van gebouwen. PL-300 gecertificeerd, DP-600 in voorbereiding. Engels vloeiend, Duits B1.",
+    status_open:"Open voor fulltime functies", status_avail:"Beschikbaar",
+    meta_location:"Locatie", meta_phone:"Telefoon", meta_email:"E-mail",
+    meta_degree:"Opleiding", meta_degree_val:"MSc Data Science, 2026",
+    meta_cert:"Certificaat", meta_lang:"Talen", meta_lang_val:"Engels (vloeiend), Duits (B1)", meta_github:"GitHub", meta_status:"Status",
+    tag_llm:"LLM · RAG", tag_cv:"Computer Vision", tag_de:"Data Engineering",
+    demo1_title:"Support Mail Agent", demo1_desc:"MSc-scriptie RAG-agent — LangGraph intentclassificatie (Mistral-7B), FAISS kennisbank-zoeken, vertrouwensgebaseerde escalatie naar een mens.",
+    demo2_title:"Botbreuk-detectie", demo2_desc:"88% nauwkeurigheid op 40.000 röntgenfoto's. Fijnafstemming van ResNet-50 met aangepaste augmentatiepipeline en realtime-inferentie.",
+    demo3_title:"dbt Snowflake Pipeline", demo3_desc:"Medallion-architectuur (brons/zilver/goud), SCD Type 2, incrementele modellen. AWS S3 → Snowflake → dbt met volledige gegevenskwaliteitstests.",
+    proj1_name:"Energievoorspelling Onderzoek", proj1_desc:"MSc-onderzoeksproject: vergelijking van LSTM-, Transformer-, GNN- en SSL-architecturen voor energievoorspelling van gebouwen op de ASHRAE-dataset (1.000+ gebouwen). GCN presteerde beter dan temporele modellen bij geaggregeerde voorspelling. SSL-pretraining verbeterde de robuustheid bij sensoruitval aanzienlijk.",
+    proj2_name:"Support Mail Agent", proj2_desc:"MSc-scriptie: een LangGraph + RAG-pipeline met vijf nodes voor klantenservice-e-mail. Mistral-7B classificeert de intentie in 6 categorieën, FAISS haalt kennisbankcontext op voor het antwoord, en een vertrouwensgebaseerde escalator draagt onzekere gevallen over aan een mens. Geëvalueerd op een benchmark van 1.200 e-mails.",
+    proj3_name:"Botbreuk-detectie", proj3_desc:"88% nauwkeurigheid op 40.000 röntgenfoto's. Fijnafstemming van ResNet-50 met aangepaste augmentatiepipeline. Gedeployed als realtime Streamlit-applicatie.",
+    proj4_name:"dbt Snowflake Pipeline", proj4_desc:"End-to-end ELT-pipeline met medallion-architectuur. AWS S3 → Snowflake → dbt Core met SCD Type 2-dimensies en uitgebreide gegevenskwaliteitstests.",
+    proj5_name:"Airflow Energievoorspelling Pipeline", proj5_desc:"End-to-end pipeline voor mijn MSc-energieonderzoek: CSV-inname → geplande Airflow DAG → PostgreSQL → training van LSTM-, Transformer- en SSL-modellen op de ASHRAE-dataset. Volledig gecontaineriseerd met Docker.",
+    proj6_name:"LeetCode DSA Oefeningen", proj6_desc:"200+ opgeloste problemen over arrays, bomen, grafen, dynamisch programmeren en geavanceerd SQL. Consistent oefenen in Python met focus op optimale tijd- en ruimtecomplexiteit.",
+    dl_heading:"CV downloaden — afgestemd op de functie", dl_lbl:"CV PDF",
+    dl1_role:"Data Analyst", dl2_role:"Analytics Engineer", dl3_role:"ML Engineer",
+    exp_heading:"Werkervaring", edu_heading:"Opleiding", cert_heading:"Certificaten & Prestaties", stack_heading:"Technologie Stack",
+    exp1_role:"Data Analyst & Teamleider",
+    exp1_b1:"70+ dashboards geleverd voor CFO/CHRO-teams door 15 gefragmenteerde Excel-rapporten samen te voegen in een uniforme Power BI semantic layer — ad-hoc dataverzoeken met 40% verminderd.",
+    exp1_b2:"ETL-latentie met 98% verminderd (3 uur → 3 min) op 1,5 miljoen dagelijkse records door SQL- en Azure Data Factory-pipelines te herontwerpen — ~500 engineering-uren/jaar bespaard.",
+    exp1_b3:"3 omzetlacunes geïdentificeerd via cohort- en variantieanalyse; 2 ervan het volgende kwartaal uitgevoerd door VP-stakeholders.",
+    exp1_b4:"KPI's gestandaardiseerd over 4 bedrijfseenheden via Power BI semantic models en uniforme dbt metrics layer. Drie opeenvolgende A-band beoordelingen.",
+    exp2_role:"Data Analyst",
+    exp2_b1:"8+ dashboards gebouwd voor supply chain-rapportage. 1,5 miljoen+ records per dag verwerkt. Begonnen als afgestudeerde en binnen 6 weken volledig operationeel.",
+    edu1_role:"MSc Data Science", edu1_b1:"Machine Learning · Statistische modellering · Data Engineering · BI · Deep Learning voor tijdreeksen",
+    edu2_role:"Bachelor Civiele Techniek",
+    cert2:"DP-600 — Microsoft Fabric Analytics (in voorbereiding)", cert_inprog:"In voorbereiding",
+    cert3:"TCS — 3 opeenvolgende A-band beoordelingen", cert4:"LeetCode — 200+ opgeloste problemen",
+    t_connect:"Wilt u samenwerken?", t_cta:"Neem contact op",
+    contact_intro:"Open voor fulltime functies in Data Engineering en analytics in Nederland (verhuizing) en op afstand. Reactietijd <24 uur.",
+    c_loc:"Locatie", c_phone:"Telefoon",
+    f_name:"Naam", f_email:"E-mail", f_subject:"Onderwerp", f_msg:"Bericht", f_send:"Stuur bericht ↗",
+    footer_copy:"Data Engineer · Data Analyst · Analytics Engineer · Berlijn"
+  }
+};
+
+let currentLang = 'en';
+
+function applyLang(lang) {
+  currentLang = lang;
+  const dict = I18N[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key]) el.textContent = dict[key];
+  });
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+  });
+  document.documentElement.lang = lang;
+  buildTicker();
+}
+
+// Ticker builder
+function buildTicker() {
+  const d = I18N[currentLang];
+  const items = [
+    {key: 'DASHBOARDS', val: '70+', sub: d.m_dashboards},
+    {key: 'LATENCY', val: '−98%', sub: d.m_latency},
+    {key: 'EXPERIENCE', val: '3+ YRS', sub: d.m_years},
+    {key: 'RECORDS/DAY', val: '1.5M', sub: d.m_records},
+    {key: 'POWERBI', val: 'PL-300', sub: 'Certified'},
+    {key: 'RAG AGENT', val: '1,200', sub: 'Email Benchmark'},
+    {key: 'ACCURACY', val: '88%', sub: 'Fracture Detection'},
+    {key: 'ETL', val: '3hr→3min', sub: 'SQL Optimization'},
+    {key: 'DATASET', val: '40K', sub: 'X-ray Images'},
+    {key: 'BUILDINGS', val: '1000+', sub: 'ASHRAE Research'},
+  ];
+  const html = [...items, ...items].map(i =>
+    `<div class="ticker-item"><span style="color:var(--text3)">${i.key}</span><span class="sep">·</span><span class="ti-val">${i.val}</span><span class="sep">—</span><span>${i.sub}</span></div>`
+  ).join('');
+  document.getElementById('ticker').innerHTML = html;
+}
+
+// Lang buttons
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => applyLang(btn.getAttribute('data-lang')));
+});
+
+// Hamburger
+const ham = document.getElementById('hamburger');
+const drawer = document.getElementById('mobile-drawer');
+ham.addEventListener('click', () => {
+  drawer.classList.toggle('open');
+});
+drawer.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => drawer.classList.remove('open'));
+});
+
+// Scroll fade-in
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Nav active link highlight
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 80) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#'+current ? 'var(--green)' : '';
+  });
+}, {passive:true});
+
+// Contact form: opens the visitor's email app with the message filled in
+document.getElementById('contact-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target;
+  const subject = f.subject.value || 'Hello Suhas';
+  const body = f.message.value + '\n\n— ' + f.name.value + ' (' + f.email.value + ')';
+  window.location.href = 'mailto:suhasvenkat265@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+});
+
+// Init
+applyLang('en');
+buildTicker();
+</script>
+</body>
+</html>
